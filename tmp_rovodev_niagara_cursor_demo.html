@@ -589,6 +589,126 @@
             }
         }
 
+        /* Курсор 16: Glass Filling - стаканчик с водой */
+        #zone16 .demo-area {
+            cursor: none;
+        }
+
+        .glass-cursor {
+            width: 50px;
+            height: 70px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .glass-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.3));
+        }
+
+        /* Стакан */
+        .glass-body {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 60px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+
+        /* Вода внутри */
+        .glass-water {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, 
+                rgba(79, 172, 254, 0.8) 0%,
+                rgba(102, 126, 234, 0.9) 50%,
+                rgba(118, 75, 162, 0.9) 100%
+            );
+            transition: height 0.3s ease-out;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Эффект волны на поверхности */
+        .glass-water::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -50%;
+            width: 200%;
+            height: 10px;
+            background: radial-gradient(ellipse at center, 
+                rgba(255, 255, 255, 0.5) 0%, 
+                transparent 70%
+            );
+            animation: water-wave 2s ease-in-out infinite;
+        }
+
+        @keyframes water-wave {
+            0%, 100% {
+                transform: translateX(0) scaleY(1);
+            }
+            50% {
+                transform: translateX(-25%) scaleY(0.8);
+            }
+        }
+
+        /* Блики на стакане */
+        .glass-shine {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            width: 8px;
+            height: 20px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.6) 0%, 
+                transparent 70%
+            );
+            border-radius: 50%;
+        }
+
+        /* Пузырьки в воде */
+        .bubble {
+            position: absolute;
+            bottom: 0;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: bubble-rise 2s ease-in infinite;
+        }
+
+        @keyframes bubble-rise {
+            0% {
+                bottom: 0;
+                opacity: 0;
+                transform: translateX(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: translateX(10px);
+            }
+        }
+
         .footer {
             text-align: center;
             padding: 40px 20px;
@@ -724,6 +844,13 @@
             <h2>🎈 Вариант 15: Floating Words</h2>
             <p>Слова медленно всплывают от курсора. Спокойный, воздушный эффект без перегрузки.</p>
             <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 16: Glass Filling -->
+        <div class="demo-zone" id="zone16">
+            <h2>🥤 Вариант 16: Glass Filling</h2>
+            <p>Стаканчик наполняется водой при движении. Идеально для бренда напитков - прямая ассоциация с продуктом!</p>
+            <div class="demo-area">Наведите и подвигайте сюда</div>
         </div>
     </div>
 
@@ -1363,6 +1490,86 @@
                 
                 floatingCounter++;
                 lastFloating = now;
+            }
+        });
+
+        // Вариант 16: Glass Filling - стаканчик с водой
+        const zone16Area = document.querySelector('#zone16 .demo-area');
+        let glassCursor = null;
+        let glassWater = null;
+        let waterLevel = 0;
+        let lastMove = Date.now();
+        let moveDistance = 0;
+        let lastPos16 = { x: 0, y: 0 };
+
+        zone16Area.addEventListener('mouseenter', (e) => {
+            glassCursor = document.createElement('div');
+            glassCursor.className = 'glass-cursor';
+            glassCursor.innerHTML = `
+                <div class="glass-container">
+                    <div class="glass-body">
+                        <div class="glass-water"></div>
+                        <div class="glass-shine"></div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(glassCursor);
+            
+            glassWater = glassCursor.querySelector('.glass-water');
+            waterLevel = 0;
+            lastPos16 = { x: e.clientX, y: e.clientY };
+            lastMove = Date.now();
+        });
+
+        zone16Area.addEventListener('mousemove', (e) => {
+            if (glassCursor && glassWater) {
+                // Позиционируем курсор
+                glassCursor.style.left = e.clientX - 25 + 'px';
+                glassCursor.style.top = e.clientY - 60 + 'px';
+
+                // Считаем скорость движения мыши
+                const dx = e.clientX - lastPos16.x;
+                const dy = e.clientY - lastPos16.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                moveDistance += distance;
+                
+                // Увеличиваем уровень воды в зависимости от движения
+                if (distance > 2) {
+                    waterLevel = Math.min(waterLevel + distance * 0.5, 100);
+                    glassWater.style.height = waterLevel + '%';
+                    
+                    // Создаём пузырьки при движении
+                    if (waterLevel > 10 && Math.random() > 0.7) {
+                        const bubble = document.createElement('div');
+                        bubble.className = 'bubble';
+                        bubble.style.left = (Math.random() * 25 + 5) + 'px';
+                        bubble.style.animationDelay = Math.random() * 0.5 + 's';
+                        bubble.style.animationDuration = (Math.random() * 1 + 1.5) + 's';
+                        glassWater.appendChild(bubble);
+                        
+                        setTimeout(() => bubble.remove(), 2500);
+                    }
+                }
+                
+                // Постепенно уменьшаем уровень воды при остановке
+                const now = Date.now();
+                if (now - lastMove > 100 && distance < 1) {
+                    waterLevel = Math.max(waterLevel - 0.5, 0);
+                    glassWater.style.height = waterLevel + '%';
+                }
+                
+                lastPos16 = { x: e.clientX, y: e.clientY };
+                lastMove = now;
+            }
+        });
+
+        zone16Area.addEventListener('mouseleave', () => {
+            if (glassCursor) {
+                glassCursor.remove();
+                glassCursor = null;
+                glassWater = null;
+                waterLevel = 0;
             }
         });
     </script>
