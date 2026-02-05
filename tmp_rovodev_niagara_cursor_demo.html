@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niagara Drinks - Варианты кастомных курсоров</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .demo-zone {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demo-zone:hover {
+            transform: translateY(-5px);
+        }
+
+        .demo-zone h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        .demo-zone p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .demo-area {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Курсор 1: Liquid Morphing - жидкая капля с морфингом */
+        #zone1 .demo-area {
+            cursor: none;
+        }
+
+        .liquid-cursor {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: blur(0px);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .liquid-cursor.moving {
+            border-radius: 50% 50% 30% 70% / 60% 40% 60% 40%;
+            transform: scale(1.2);
+        }
+
+        .liquid-trail {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.6));
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            animation: liquid-fade 0.8s ease-out forwards;
+        }
+
+        @keyframes liquid-fade {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+                filter: blur(0px);
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+                filter: blur(10px);
+            }
+        }
+
+        /* Курсор 2: Magnetic Glass - магнитный с эффектом стекла */
+        #zone2 .demo-area {
+            cursor: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .magnetic-target {
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .magnetic-cursor {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #667eea;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.2), transparent);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .magnetic-cursor.attracted {
+            transform: scale(1.5);
+            border-color: #764ba2;
+            box-shadow: 0 0 50px rgba(118, 75, 162, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Курсор 3: Gradient Flow - градиентный поток */
+        #zone3 .demo-area {
+            cursor: none;
+        }
+
+        .gradient-cursor {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: gradient-shift 3s ease infinite;
+            filter: blur(8px);
+            opacity: 0.8;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-wave {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            animation: wave-expand 1.2s ease-out forwards;
+        }
+
+        @keyframes wave-expand {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.8;
+                filter: blur(0px);
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+                filter: blur(20px);
+            }
+        }
+
+        /* Курсор 4: Neon Trail - неоновый след */
+        #zone4 .demo-area {
+            cursor: none;
+        }
+
+        .neon-cursor {
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #667eea,
+                0 0 40px #667eea,
+                0 0 50px #764ba2,
+                0 0 60px #764ba2;
+        }
+
+        .neon-trail {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            animation: neon-fade 0.6s ease-out forwards;
+            box-shadow: 
+                0 0 10px rgba(102, 126, 234, 0.8),
+                0 0 20px rgba(118, 75, 162, 0.6);
+        }
+
+        @keyframes neon-fade {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* Курсор 5: Spring Physics - пружинная физика */
+        #zone5 .demo-area {
+            cursor: none;
+        }
+
+        .spring-cursor {
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .spring-follower {
+            width: 35px;
+            height: 35px;
+            border: 2px solid rgba(102, 126, 234, 0.4);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* Курсор 6: Particle Burst - взрыв частиц */
+        #zone6 .demo-area {
+            cursor: none;
+        }
+
+        .burst-cursor {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+        }
+
+        .particle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        @keyframes particle-burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Курсор 7: Rotating Icon - вращающаяся иконка */
+        #zone7 .demo-area {
+            cursor: none;
+        }
+
+        .rotating-cursor {
+            width: 60px;
+            height: 60px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: rotate-icon 3s linear infinite;
+        }
+
+        .rotating-cursor svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+        }
+
+        @keyframes rotate-icon {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Курсор 8: Text Follower - текст следует за курсором */
+        #zone8 .demo-area {
+            cursor: none;
+        }
+
+        .text-cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-weight: bold;
+            font-size: 18px;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Курсор 9: Blend Mode Mix - инверсия цветов */
+        #zone9 .demo-area {
+            cursor: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .blend-cursor {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+        }
+
+        /* Курсор 10: Elastic Stretch - растяжение */
+        #zone10 .demo-area {
+            cursor: none;
+        }
+
+        .elastic-cursor {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Курсор 11: Image Reveal - показ изображений */
+        #zone11 .demo-area {
+            cursor: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px;
+        }
+
+        .reveal-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+            cursor: none;
+            transition: transform 0.3s ease;
+        }
+
+        .reveal-text:hover {
+            transform: translateX(10px);
+        }
+
+        .image-cursor {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-cursor.active {
+            opacity: 1;
+        }
+
+        /* Курсор 12: Dot Grid - сетка точек */
+        #zone12 .demo-area {
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dot-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .grid-dot {
+            width: 4px;
+            height: 4px;
+            background: rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .simple-cursor {
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Курсор 13: Circular Text Orbit - текст по кругу */
+        #zone13 .demo-area {
+            cursor: none;
+        }
+
+        .circular-text-cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 150px;
+            height: 150px;
+            animation: rotate-text 8s linear infinite;
+        }
+
+        .circular-text-cursor span {
+            position: absolute;
+            left: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            color: #667eea;
+            text-transform: uppercase;
+            transform-origin: 0 75px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes rotate-text {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Курсор 14: Minimal Text Trail - минимальный текстовый след */
+        #zone14 .demo-area {
+            cursor: none;
+        }
+
+        .minimal-text {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 12px;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: minimal-fade 1.5s ease-out forwards;
+            white-space: nowrap;
+            opacity: 0.8;
+        }
+
+        @keyframes minimal-fade {
+            0% {
+                opacity: 0.8;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        /* Курсор 15: Floating Words - всплывающие слова */
+        #zone15 .demo-area {
+            cursor: none;
+        }
+
+        .floating-word {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            animation: float-up 3s ease-out forwards;
+            white-space: nowrap;
+            opacity: 0.7;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0.7;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-80px) scale(0.8);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌊 Niagara Drinks - Премиум курсоры</h1>
+        <p>Наведите курсор на каждую зону для просмотра современных эффектов</p>
+    </div>
+
+    <div class="container">
+        <!-- Вариант 1: Liquid Morphing (Жидкая морфинг) -->
+        <div class="demo-zone" id="zone1">
+            <h2>💎 Вариант 1: Liquid Morphing</h2>
+            <p>Курсор-капля с плавной морфинг-анимацией, растягивается при движении. Премиум-эффект для люксовых брендов.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 2: Magnetic Glass (Магнитное стекло) -->
+        <div class="demo-zone" id="zone2">
+            <h2>🔮 Вариант 2: Magnetic Glass</h2>
+            <p>Курсор притягивается к интерактивным элементам с эффектом стекла и бликов. Современный и отзывчивый.</p>
+            <div class="demo-area">
+                <span class="magnetic-target">Hover</span>
+            </div>
+        </div>
+
+        <!-- Вариант 3: Gradient Flow (Градиентный поток) -->
+        <div class="demo-zone" id="zone3">
+            <h2>🌈 Вариант 3: Gradient Flow</h2>
+            <p>Плавные градиентные волны следуют за курсором. Идеально для передачи текучести и динамики напитка.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 4: Neon Trail (Неоновый след) -->
+        <div class="demo-zone" id="zone4">
+            <h2>⚡ Вариант 4: Neon Trail</h2>
+            <p>Яркий неоновый след с эффектом свечения. Энергичный, современный стиль для молодой аудитории.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 5: Spring Physics (Пружинная физика) -->
+        <div class="demo-zone" id="zone5">
+            <h2>🎯 Вариант 5: Spring Physics</h2>
+            <p>Курсор с реалистичной физикой пружины и инерцией. Живой, отзывчивый, приятный для взаимодействия.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 6: Particle Explosion (Взрыв частиц) -->
+        <div class="demo-zone" id="zone6">
+            <h2>💥 Вариант 6: Particle Burst</h2>
+            <p>При клике - взрыв цветных частиц с физикой. Интерактивный, запоминающийся эффект для акцентов.</p>
+            <div class="demo-area">Кликните здесь!</div>
+        </div>
+
+        <!-- Вариант 7: Rotating Icon (как Mate Digital) -->
+        <div class="demo-zone" id="zone7">
+            <h2>🔄 Вариант 7: Rotating Icon</h2>
+            <p>Вращающаяся иконка следует за курсором. Стиль премиум-агентств (как Mate Digital).</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 8: Text Follower -->
+        <div class="demo-zone" id="zone8">
+            <h2>💬 Вариант 8: Text Follower</h2>
+            <p>Текст или логотип бренда следует за курсором. Отлично для брендинга и запоминаемости.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 9: Blend Mode Mix -->
+        <div class="demo-zone" id="zone9">
+            <h2>🎭 Вариант 9: Blend Mode Mix</h2>
+            <p>Курсор с эффектом смешивания цветов (blend mode). Инвертирует цвета под собой - очень стильно!</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 10: Elastic Circle -->
+        <div class="demo-zone" id="zone10">
+            <h2>🎪 Вариант 10: Elastic Stretch</h2>
+            <p>Курсор растягивается как резинка при движении. Плавная, органичная анимация.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 11: Image Reveal -->
+        <div class="demo-zone" id="zone11">
+            <h2>🖼️ Вариант 11: Image Reveal</h2>
+            <p>При наведении на текст - появляется изображение продукта. Идеально для каталогов и меню.</p>
+            <div class="demo-area">
+                <div class="reveal-text">Mineral Water</div>
+                <div class="reveal-text">Sparkling</div>
+                <div class="reveal-text">Flavored</div>
+            </div>
+        </div>
+
+        <!-- Вариант 12: Dot Grid Trail -->
+        <div class="demo-zone" id="zone12">
+            <h2>⚫ Вариант 12: Dot Grid</h2>
+            <p>Сетка из точек реагирует на курсор. Современный, технологичный эффект.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 13: Circular Text Orbit -->
+        <div class="demo-zone" id="zone13">
+            <h2>🌀 Вариант 13: Circular Text</h2>
+            <p>Текст вращается по кругу вокруг курсора. Гипнотизирующий эффект для премиум-брендов.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 14: Minimal Text Trail -->
+        <div class="demo-zone" id="zone14">
+            <h2>💎 Вариант 14: Minimal Text Trail</h2>
+            <p>Минималистичный след из слов бренда. Элегантный, ненавязчивый эффект для премиум-аудитории.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+
+        <!-- Вариант 15: Floating Words -->
+        <div class="demo-zone" id="zone15">
+            <h2>🎈 Вариант 15: Floating Words</h2>
+            <p>Слова медленно всплывают от курсора. Спокойный, воздушный эффект без перегрузки.</p>
+            <div class="demo-area">Наведите сюда</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Презентация подготовлена для niagara-drinks.ru</p>
+        <p>Все эффекты работают на чистом CSS и JavaScript, без внешних библиотек</p>
+    </div>
+
+    <script>
+        // Вариант 1: Liquid Morphing - жидкая капля с морфингом
+        const zone1Area = document.querySelector('#zone1 .demo-area');
+        let liquidCursor = null;
+        let lastLiquid = 0;
+        let lastPos1 = { x: 0, y: 0 };
+
+        zone1Area.addEventListener('mouseenter', () => {
+            liquidCursor = document.createElement('div');
+            liquidCursor.className = 'liquid-cursor';
+            document.body.appendChild(liquidCursor);
+        });
+
+        zone1Area.addEventListener('mousemove', (e) => {
+            if (liquidCursor) {
+                const speed = Math.sqrt(Math.pow(e.clientX - lastPos1.x, 2) + Math.pow(e.clientY - lastPos1.y, 2));
+                
+                if (speed > 5) {
+                    liquidCursor.classList.add('moving');
+                } else {
+                    liquidCursor.classList.remove('moving');
+                }
+                
+                liquidCursor.style.left = e.clientX - 15 + 'px';
+                liquidCursor.style.top = e.clientY - 15 + 'px';
+
+                const now = Date.now();
+                if (now - lastLiquid > 40) {
+                    const trail = document.createElement('div');
+                    trail.className = 'liquid-trail';
+                    trail.style.left = e.clientX - 10 + 'px';
+                    trail.style.top = e.clientY - 10 + 'px';
+                    document.body.appendChild(trail);
+                    
+                    setTimeout(() => trail.remove(), 800);
+                    lastLiquid = now;
+                }
+                
+                lastPos1 = { x: e.clientX, y: e.clientY };
+            }
+        });
+
+        zone1Area.addEventListener('mouseleave', () => {
+            if (liquidCursor) {
+                liquidCursor.remove();
+                liquidCursor = null;
+            }
+        });
+
+        // Вариант 2: Magnetic Glass - магнитный курсор
+        const zone2Area = document.querySelector('#zone2 .demo-area');
+        const magneticTarget = document.querySelector('.magnetic-target');
+        let magneticCursor = null;
+
+        zone2Area.addEventListener('mouseenter', () => {
+            magneticCursor = document.createElement('div');
+            magneticCursor.className = 'magnetic-cursor';
+            document.body.appendChild(magneticCursor);
+        });
+
+        zone2Area.addEventListener('mousemove', (e) => {
+            if (magneticCursor && magneticTarget) {
+                const targetRect = magneticTarget.getBoundingClientRect();
+                const targetCenterX = targetRect.left + targetRect.width / 2;
+                const targetCenterY = targetRect.top + targetRect.height / 2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(e.clientX - targetCenterX, 2) + 
+                    Math.pow(e.clientY - targetCenterY, 2)
+                );
+                
+                const magneticRange = 150;
+                
+                if (distance < magneticRange) {
+                    const strength = 1 - (distance / magneticRange);
+                    const pullX = (targetCenterX - e.clientX) * strength * 0.4;
+                    const pullY = (targetCenterY - e.clientY) * strength * 0.4;
+                    
+                    magneticCursor.style.left = (e.clientX + pullX - 25) + 'px';
+                    magneticCursor.style.top = (e.clientY + pullY - 25) + 'px';
+                    magneticCursor.classList.add('attracted');
+                    
+                    magneticTarget.style.transform = `translate(${-pullX * 0.3}px, ${-pullY * 0.3}px) scale(1.05)`;
+                } else {
+                    magneticCursor.style.left = e.clientX - 25 + 'px';
+                    magneticCursor.style.top = e.clientY - 25 + 'px';
+                    magneticCursor.classList.remove('attracted');
+                    magneticTarget.style.transform = 'translate(0, 0) scale(1)';
+                }
+            }
+        });
+
+        zone2Area.addEventListener('mouseleave', () => {
+            if (magneticCursor) {
+                magneticCursor.remove();
+                magneticCursor = null;
+            }
+            if (magneticTarget) {
+                magneticTarget.style.transform = 'translate(0, 0) scale(1)';
+            }
+        });
+
+        // Вариант 3: Gradient Flow - градиентный поток
+        const zone3Area = document.querySelector('#zone3 .demo-area');
+        let gradientCursor = null;
+        let lastGradient = 0;
+
+        zone3Area.addEventListener('mouseenter', () => {
+            gradientCursor = document.createElement('div');
+            gradientCursor.className = 'gradient-cursor';
+            document.body.appendChild(gradientCursor);
+        });
+
+        zone3Area.addEventListener('mousemove', (e) => {
+            if (gradientCursor) {
+                gradientCursor.style.left = e.clientX - 20 + 'px';
+                gradientCursor.style.top = e.clientY - 20 + 'px';
+
+                const now = Date.now();
+                if (now - lastGradient > 100) {
+                    const wave = document.createElement('div');
+                    wave.className = 'gradient-wave';
+                    wave.style.left = e.clientX - 30 + 'px';
+                    wave.style.top = e.clientY - 30 + 'px';
+                    document.body.appendChild(wave);
+                    
+                    setTimeout(() => wave.remove(), 1200);
+                    lastGradient = now;
+                }
+            }
+        });
+
+        zone3Area.addEventListener('mouseleave', () => {
+            if (gradientCursor) {
+                gradientCursor.remove();
+                gradientCursor = null;
+            }
+        });
+
+        // Вариант 4: Neon Trail - неоновый след
+        const zone4Area = document.querySelector('#zone4 .demo-area');
+        let neonCursor = null;
+        let lastNeon = 0;
+
+        zone4Area.addEventListener('mouseenter', () => {
+            neonCursor = document.createElement('div');
+            neonCursor.className = 'neon-cursor';
+            document.body.appendChild(neonCursor);
+        });
+
+        zone4Area.addEventListener('mousemove', (e) => {
+            if (neonCursor) {
+                neonCursor.style.left = e.clientX - 6 + 'px';
+                neonCursor.style.top = e.clientY - 6 + 'px';
+
+                const now = Date.now();
+                if (now - lastNeon > 20) {
+                    const trail = document.createElement('div');
+                    trail.className = 'neon-trail';
+                    trail.style.left = e.clientX - 4 + 'px';
+                    trail.style.top = e.clientY - 4 + 'px';
+                    document.body.appendChild(trail);
+                    
+                    setTimeout(() => trail.remove(), 600);
+                    lastNeon = now;
+                }
+            }
+        });
+
+        zone4Area.addEventListener('mouseleave', () => {
+            if (neonCursor) {
+                neonCursor.remove();
+                neonCursor = null;
+            }
+        });
+
+        // Вариант 5: Spring Physics - пружинная физика
+        const zone5Area = document.querySelector('#zone5 .demo-area');
+        let springCursor = null;
+        let springFollower = null;
+        let targetPos = { x: 0, y: 0 };
+        let followerPos = { x: 0, y: 0 };
+        let velocity = { x: 0, y: 0 };
+        let springAnimation = null;
+
+        zone5Area.addEventListener('mouseenter', (e) => {
+            springCursor = document.createElement('div');
+            springCursor.className = 'spring-cursor';
+            springFollower = document.createElement('div');
+            springFollower.className = 'spring-follower';
+            document.body.appendChild(springCursor);
+            document.body.appendChild(springFollower);
+            
+            targetPos = { x: e.clientX, y: e.clientY };
+            followerPos = { x: e.clientX, y: e.clientY };
+            
+            animateSpring();
+        });
+
+        zone5Area.addEventListener('mousemove', (e) => {
+            targetPos = { x: e.clientX, y: e.clientY };
+            
+            if (springCursor) {
+                springCursor.style.left = e.clientX - 12.5 + 'px';
+                springCursor.style.top = e.clientY - 12.5 + 'px';
+            }
+        });
+
+        function animateSpring() {
+            if (!springFollower) return;
+            
+            const spring = 0.15;
+            const friction = 0.7;
+            
+            const dx = targetPos.x - followerPos.x;
+            const dy = targetPos.y - followerPos.y;
+            
+            velocity.x += dx * spring;
+            velocity.y += dy * spring;
+            
+            velocity.x *= friction;
+            velocity.y *= friction;
+            
+            followerPos.x += velocity.x;
+            followerPos.y += velocity.y;
+            
+            springFollower.style.left = followerPos.x - 17.5 + 'px';
+            springFollower.style.top = followerPos.y - 17.5 + 'px';
+            
+            springAnimation = requestAnimationFrame(animateSpring);
+        }
+
+        zone5Area.addEventListener('mouseleave', () => {
+            if (springAnimation) {
+                cancelAnimationFrame(springAnimation);
+                springAnimation = null;
+            }
+            if (springCursor) springCursor.remove();
+            if (springFollower) springFollower.remove();
+            springCursor = null;
+            springFollower = null;
+        });
+
+        // Вариант 6: Particle Burst - взрыв частиц
+        const zone6Area = document.querySelector('#zone6 .demo-area');
+        let burstCursor = null;
+
+        zone6Area.addEventListener('mouseenter', () => {
+            burstCursor = document.createElement('div');
+            burstCursor.className = 'burst-cursor';
+            document.body.appendChild(burstCursor);
+        });
+
+        zone6Area.addEventListener('mousemove', (e) => {
+            if (burstCursor) {
+                burstCursor.style.left = e.clientX - 10 + 'px';
+                burstCursor.style.top = e.clientY - 10 + 'px';
+            }
+        });
+
+        zone6Area.addEventListener('click', (e) => {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a'];
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = e.clientX - 4 + 'px';
+                particle.style.top = e.clientY - 4 + 'px';
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = 2 + Math.random() * 3;
+                const distance = 50 + Math.random() * 100;
+                
+                const endX = e.clientX + Math.cos(angle) * distance;
+                const endY = e.clientY + Math.sin(angle) * distance;
+                
+                document.body.appendChild(particle);
+                
+                particle.animate([
+                    { 
+                        transform: 'translate(0, 0) scale(1)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translate(${endX - e.clientX}px, ${endY - e.clientY}px) scale(0)`,
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 600 + Math.random() * 400,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => particle.remove();
+            }
+        });
+
+        zone6Area.addEventListener('mouseleave', () => {
+            if (burstCursor) {
+                burstCursor.remove();
+                burstCursor = null;
+            }
+        });
+
+        // Вариант 7: Rotating Icon - вращающаяся иконка
+        const zone7Area = document.querySelector('#zone7 .demo-area');
+        let rotatingCursor = null;
+
+        zone7Area.addEventListener('mouseenter', () => {
+            rotatingCursor = document.createElement('div');
+            rotatingCursor.className = 'rotating-cursor';
+            rotatingCursor.innerHTML = `
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="#667eea" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="25" fill="none" stroke="#764ba2" stroke-width="2"/>
+                    <circle cx="50" cy="15" r="5" fill="#667eea"/>
+                    <circle cx="85" cy="50" r="5" fill="#764ba2"/>
+                    <circle cx="50" cy="85" r="5" fill="#667eea"/>
+                    <circle cx="15" cy="50" r="5" fill="#764ba2"/>
+                </svg>
+            `;
+            document.body.appendChild(rotatingCursor);
+        });
+
+        zone7Area.addEventListener('mousemove', (e) => {
+            if (rotatingCursor) {
+                rotatingCursor.style.left = e.clientX - 30 + 'px';
+                rotatingCursor.style.top = e.clientY - 30 + 'px';
+            }
+        });
+
+        zone7Area.addEventListener('mouseleave', () => {
+            if (rotatingCursor) {
+                rotatingCursor.remove();
+                rotatingCursor = null;
+            }
+        });
+
+        // Вариант 8: Text Follower - текст за курсором
+        const zone8Area = document.querySelector('#zone8 .demo-area');
+        let textCursor = null;
+
+        zone8Area.addEventListener('mouseenter', () => {
+            textCursor = document.createElement('div');
+            textCursor.className = 'text-cursor';
+            textCursor.textContent = 'NIAGARA';
+            document.body.appendChild(textCursor);
+        });
+
+        zone8Area.addEventListener('mousemove', (e) => {
+            if (textCursor) {
+                textCursor.style.left = e.clientX + 20 + 'px';
+                textCursor.style.top = e.clientY - 10 + 'px';
+            }
+        });
+
+        zone8Area.addEventListener('mouseleave', () => {
+            if (textCursor) {
+                textCursor.remove();
+                textCursor = null;
+            }
+        });
+
+        // Вариант 9: Blend Mode Mix - инверсия
+        const zone9Area = document.querySelector('#zone9 .demo-area');
+        let blendCursor = null;
+
+        zone9Area.addEventListener('mouseenter', () => {
+            blendCursor = document.createElement('div');
+            blendCursor.className = 'blend-cursor';
+            document.body.appendChild(blendCursor);
+        });
+
+        zone9Area.addEventListener('mousemove', (e) => {
+            if (blendCursor) {
+                blendCursor.style.left = e.clientX - 40 + 'px';
+                blendCursor.style.top = e.clientY - 40 + 'px';
+            }
+        });
+
+        zone9Area.addEventListener('mouseleave', () => {
+            if (blendCursor) {
+                blendCursor.remove();
+                blendCursor = null;
+            }
+        });
+
+        // Вариант 10: Elastic Stretch - растяжение
+        const zone10Area = document.querySelector('#zone10 .demo-area');
+        let elasticCursor = null;
+        let lastPos10 = { x: 0, y: 0 };
+
+        zone10Area.addEventListener('mouseenter', () => {
+            elasticCursor = document.createElement('div');
+            elasticCursor.className = 'elastic-cursor';
+            document.body.appendChild(elasticCursor);
+        });
+
+        zone10Area.addEventListener('mousemove', (e) => {
+            if (elasticCursor) {
+                const dx = e.clientX - lastPos10.x;
+                const dy = e.clientY - lastPos10.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                const scaleX = 1 + Math.min(distance / 100, 1);
+                const scaleY = 1 - Math.min(distance / 200, 0.5);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                elasticCursor.style.left = e.clientX - 15 + 'px';
+                elasticCursor.style.top = e.clientY - 15 + 'px';
+                elasticCursor.style.transform = `rotate(${angle}deg) scaleX(${scaleX}) scaleY(${scaleY})`;
+                
+                lastPos10 = { x: e.clientX, y: e.clientY };
+            }
+        });
+
+        zone10Area.addEventListener('mouseleave', () => {
+            if (elasticCursor) {
+                elasticCursor.remove();
+                elasticCursor = null;
+            }
+        });
+
+        // Вариант 11: Image Reveal - показ изображений
+        const zone11Area = document.querySelector('#zone11 .demo-area');
+        const revealTexts = document.querySelectorAll('.reveal-text');
+        let imageCursor = null;
+
+        const images = {
+            'Mineral Water': 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"%3E%3Crect fill="%234facfe" width="150" height="150"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-size="40" fill="white"%3E💧%3C/text%3E%3C/svg%3E',
+            'Sparkling': 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"%3E%3Crect fill="%23667eea" width="150" height="150"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-size="40" fill="white"%3E✨%3C/text%3E%3C/svg%3E',
+            'Flavored': 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150"%3E%3Crect fill="%23764ba2" width="150" height="150"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" font-size="40" fill="white"%3E🍋%3C/text%3E%3C/svg%3E'
+        };
+
+        zone11Area.addEventListener('mouseenter', () => {
+            imageCursor = document.createElement('div');
+            imageCursor.className = 'image-cursor';
+            document.body.appendChild(imageCursor);
+        });
+
+        revealTexts.forEach(text => {
+            text.addEventListener('mouseenter', () => {
+                if (imageCursor) {
+                    const imgUrl = images[text.textContent];
+                    imageCursor.style.backgroundImage = `url('${imgUrl}')`;
+                    imageCursor.classList.add('active');
+                }
+            });
+
+            text.addEventListener('mouseleave', () => {
+                if (imageCursor) {
+                    imageCursor.classList.remove('active');
+                }
+            });
+        });
+
+        zone11Area.addEventListener('mousemove', (e) => {
+            if (imageCursor) {
+                imageCursor.style.left = e.clientX + 20 + 'px';
+                imageCursor.style.top = e.clientY - 75 + 'px';
+            }
+        });
+
+        zone11Area.addEventListener('mouseleave', () => {
+            if (imageCursor) {
+                imageCursor.remove();
+                imageCursor = null;
+            }
+        });
+
+        // Вариант 12: Dot Grid - сетка точек
+        const zone12Area = document.querySelector('#zone12 .demo-area');
+        let simpleCursor12 = null;
+        let dotGrid = null;
+        const dots = [];
+
+        zone12Area.addEventListener('mouseenter', () => {
+            simpleCursor12 = document.createElement('div');
+            simpleCursor12.className = 'simple-cursor';
+            document.body.appendChild(simpleCursor12);
+
+            // Создаём сетку точек
+            dotGrid = document.createElement('div');
+            dotGrid.className = 'dot-grid';
+            zone12Area.appendChild(dotGrid);
+
+            const gridSize = 20;
+            const areaRect = zone12Area.getBoundingClientRect();
+            
+            for (let x = 0; x < areaRect.width; x += gridSize) {
+                for (let y = 0; y < areaRect.height; y += gridSize) {
+                    const dot = document.createElement('div');
+                    dot.className = 'grid-dot';
+                    dot.style.left = x + 'px';
+                    dot.style.top = y + 'px';
+                    dotGrid.appendChild(dot);
+                    dots.push({ element: dot, x, y });
+                }
+            }
+        });
+
+        zone12Area.addEventListener('mousemove', (e) => {
+            if (simpleCursor12) {
+                simpleCursor12.style.left = e.clientX - 10 + 'px';
+                simpleCursor12.style.top = e.clientY - 10 + 'px';
+            }
+
+            if (dots.length > 0) {
+                const areaRect = zone12Area.getBoundingClientRect();
+                const mouseX = e.clientX - areaRect.left;
+                const mouseY = e.clientY - areaRect.top;
+
+                dots.forEach(dot => {
+                    const dx = mouseX - dot.x;
+                    const dy = mouseY - dot.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    const maxDistance = 100;
+
+                    if (distance < maxDistance) {
+                        const scale = 1 + (1 - distance / maxDistance) * 3;
+                        const opacity = 0.3 + (1 - distance / maxDistance) * 0.7;
+                        dot.element.style.transform = `scale(${scale})`;
+                        dot.element.style.opacity = opacity;
+                        dot.element.style.background = '#667eea';
+                    } else {
+                        dot.element.style.transform = 'scale(1)';
+                        dot.element.style.opacity = 0.3;
+                        dot.element.style.background = 'rgba(102, 126, 234, 0.3)';
+                    }
+                });
+            }
+        });
+
+        zone12Area.addEventListener('mouseleave', () => {
+            if (simpleCursor12) {
+                simpleCursor12.remove();
+                simpleCursor12 = null;
+            }
+            if (dotGrid) {
+                dotGrid.remove();
+                dotGrid = null;
+                dots.length = 0;
+            }
+        });
+
+        // Вариант 13: Circular Text Orbit - текст по кругу
+        const zone13Area = document.querySelector('#zone13 .demo-area');
+        let circularTextCursor = null;
+
+        zone13Area.addEventListener('mouseenter', () => {
+            circularTextCursor = document.createElement('div');
+            circularTextCursor.className = 'circular-text-cursor';
+            
+            const text = '• NIAGARA • DRINKS • FRESH • WATER •';
+            const letters = text.split('');
+            
+            letters.forEach((letter, i) => {
+                const span = document.createElement('span');
+                span.textContent = letter;
+                span.style.transform = `rotate(${(360 / letters.length) * i}deg)`;
+                circularTextCursor.appendChild(span);
+            });
+            
+            document.body.appendChild(circularTextCursor);
+        });
+
+        zone13Area.addEventListener('mousemove', (e) => {
+            if (circularTextCursor) {
+                circularTextCursor.style.left = e.clientX - 75 + 'px';
+                circularTextCursor.style.top = e.clientY - 75 + 'px';
+            }
+        });
+
+        zone13Area.addEventListener('mouseleave', () => {
+            if (circularTextCursor) {
+                circularTextCursor.remove();
+                circularTextCursor = null;
+            }
+        });
+
+        // Вариант 14: Minimal Text Trail - минимальный текстовый след
+        const zone14Area = document.querySelector('#zone14 .demo-area');
+        let minimalCounter = 0;
+        let lastMinimal = 0;
+
+        zone14Area.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMinimal > 200) {
+                const words = ['NIAGARA', 'DRINKS'];
+                const text = words[minimalCounter % words.length];
+                
+                const minimalText = document.createElement('div');
+                minimalText.className = 'minimal-text';
+                minimalText.textContent = text;
+                minimalText.style.left = e.clientX - 30 + 'px';
+                minimalText.style.top = e.clientY + 10 + 'px';
+                
+                document.body.appendChild(minimalText);
+                
+                setTimeout(() => minimalText.remove(), 1500);
+                
+                minimalCounter++;
+                lastMinimal = now;
+            }
+        });
+
+        // Вариант 15: Floating Words - всплывающие слова
+        const zone15Area = document.querySelector('#zone15 .demo-area');
+        let floatingCounter = 0;
+        let lastFloating = 0;
+
+        zone15Area.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastFloating > 500) {
+                const words = ['NIAGARA', 'FRESH', 'PURE'];
+                const word = words[floatingCounter % words.length];
+                
+                const floatingWord = document.createElement('div');
+                floatingWord.className = 'floating-word';
+                floatingWord.textContent = word;
+                
+                // Небольшой случайный сдвиг для естественности
+                const offsetX = (Math.random() - 0.5) * 40;
+                floatingWord.style.left = e.clientX + offsetX - 25 + 'px';
+                floatingWord.style.top = e.clientY + 20 + 'px';
+                
+                document.body.appendChild(floatingWord);
+                
+                setTimeout(() => floatingWord.remove(), 3000);
+                
+                floatingCounter++;
+                lastFloating = now;
+            }
+        });
+    </script>
+</body>
+</html>
